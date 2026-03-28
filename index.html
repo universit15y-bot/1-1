@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>ملاحظاتي</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f4f4f4;
+}
+
+input {
+    padding: 10px;
+    width: 200px;
+}
+
+button {
+    padding: 10px;
+}
+
+li {
+    background: white;
+    margin: 10px;
+    padding: 10px;
+    list-style: none;
+}
+</style>
+
+</head>
+<body>
+
+<h2>📝 ملاحظاتي</h2>
+
+<input type="text" id="note" placeholder="اكتب ملاحظة">
+<button onclick="addNote()">إضافة</button>
+
+<ul id="list"></ul>
+
+<script>
+let notes = JSON.parse(localStorage.getItem("notes")) || [];
+
+function showNotes() {
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    notes.forEach((n, i) => {
+        list.innerHTML += 
+            <li>
+                ${n}
+                <button onclick="deleteNote(${i})">❌</button>
+            </li>
+        ;
+    });
+}
+
+function addNote() {
+    let input = document.getElementById("note");
+
+    if (input.value === "") return;
+
+    notes.push(input.value);
+    localStorage.setItem("notes", JSON.stringify(notes));
+
+    input.value = "";
+    showNotes();
+}
+
+function deleteNote(i) {
+    notes.splice(i, 1);
+    localStorage.setItem("notes", JSON.stringify(notes));
+    showNotes();
+}
+
+showNotes();
+</script>
+
+</body>
+</html>
